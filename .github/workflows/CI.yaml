@@ -33,10 +33,10 @@ jobs:
         password: ${{ secrets.GITHUB_TOKEN }}
 
      - name: docker build backend
-       run:  docker build -f TaskManagementSystem/TaskManagementSystem/Dockerfile -t ghcr.io/lrrashkov22/tms-backend:${GITHUB_SHA} .
+       run:  docker build -f ./TaskManagementSystem/Dockerfile -t ghcr.io/lrrashkov22/tms-backend:${GITHUB_SHA} .
 
      - name: docker build frontend
-       run:  docker build -f TaskManagementSystem/Client/Dockerfile -t ghcr.io/lrrashkov22/tms-frontend:${GITHUB_SHA} .
+       run:  docker build -f ./Client/Dockerfile -t ghcr.io/lrrashkov22/tms-frontend:${GITHUB_SHA} .
 
      - name: docker push backend
        run:  docker push ghcr.io/LRRashkov22/tms-backend:{$GITHUB_SHA}
