@@ -4,7 +4,10 @@ WORKDIR /src
 
 COPY . . 
 
-RUN dotnet publish -c Release -o /app/publish
+RUN dotnet publish \
+    TaskManagementSystem/TaskManagementSystem.Api/TaskManagementSystem.Api.csproj \
+    -c Release \
+    -o /app/publish
 
 FROM mcr.microsoft.com/dotnet/aspnet:10.0
 
