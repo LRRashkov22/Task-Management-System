@@ -39,10 +39,10 @@ jobs:
        run:  docker build -f ./Client/Dockerfile -t ghcr.io/lrrashkov22/tms-frontend:${GITHUB_SHA} ./Client
 
      - name: docker push backend
-       run:  docker push ghcr.io/lrrashkov22/tms-backend:{$GITHUB_SHA}
+       run:  docker push ghcr.io/lrrashkov22/tms-backend:${GITHUB_SHA}
 
      - name: docker push frontend
-       run:  docker push ghcr.io/lrrashkov22/tms-frontend:{$GITHUB_SHA}
+       run:  docker push ghcr.io/lrrashkov22/tms-frontend:${GITHUB_SHA}
    
    update-gitops:
     runs-on: ubuntu-latest
