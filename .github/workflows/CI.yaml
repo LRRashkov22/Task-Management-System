@@ -36,7 +36,7 @@ jobs:
        run:  docker build -f ./TaskManagementSystem/Dockerfile -t ghcr.io/lrrashkov22/tms-backend:${GITHUB_SHA} .
 
      - name: docker build frontend
-       run:  docker build -f ./Client/Dockerfile -t ghcr.io/lrrashkov22/tms-frontend:${GITHUB_SHA} .
+       run:  docker build -f ./Client/Dockerfile -t ghcr.io/lrrashkov22/tms-frontend:${GITHUB_SHA} ./Client
 
      - name: docker push backend
        run:  docker push ghcr.io/LRRashkov22/tms-backend:{$GITHUB_SHA}
