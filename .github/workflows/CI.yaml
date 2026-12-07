@@ -56,7 +56,10 @@ jobs:
           ref: main
           token: ${{ secrets.GITOPS_TOKEN }}
           path: gitops
-
+          
+      - name: find pwd
+        run: pwd
+        
       - name: Update backend image tag
         working-directory: gitops
         run: |
