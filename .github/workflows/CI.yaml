@@ -62,14 +62,14 @@ jobs:
         run: |
           sed -i -E \
             "s|(image: ghcr.io/lrrashkov22/tms-backend:).*|\1${GITHUB_SHA}|" \
-            platform/task-management/manifests/backend/deployment.yaml
+            gitops/platform/task-management/manifests/backend/deployment.yaml
 
       - name: Update frontend image tag
         working-directory: gitops
         run: |
           sed -i -E \
             "s|(image: ghcr.io/lrrashkov22/tms-frontend:).*|\1${GITHUB_SHA}|" \
-            platform/task-management/manifests/frontend/deployment.yaml
+            gitops/platform/task-management/manifests/frontend/deployment.yaml
 
       - name: Commit and push changes
         working-directory: gitops
