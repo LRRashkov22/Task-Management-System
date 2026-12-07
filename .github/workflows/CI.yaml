@@ -3,6 +3,10 @@ name: ci pipeline
 on:
  push:
   branches: [main]
+  paths:
+   - 'TaskManagementSystem/**'
+   - 'Client/**'
+   - '.github/workflows/**'
 
 permissions:
   contents: read
@@ -63,17 +67,23 @@ jobs:
       - name: Update backend image tag
         working-directory: gitops
         run: |
+          FILE="gitops/platform/task-management/manifests/backend/deployment.yaml"
+          
           sed -i -E \
             "s|(image: ghcr.io/lrrashkov22/tms-backend:).*|\1${GITHUB_SHA}|" \
-            gitops/platform/task-management/manifests/backend/deployment.yaml
+            ${FILE}
+
+          grep -q "tms-backend:${GITHUB_SHA}" "$FILE"  
 
       - name: Update frontend image tag
         working-directory: gitops
         run: |
+          FILE="gitops/platform/task-management/manifests/frontend/deployment.yaml"
           sed -i -E \
             "s|(image: ghcr.io/lrrashkov22/tms-frontend:).*|\1${GITHUB_SHA}|" \
-            gitops/platform/task-management/manifests/frontend/deployment.yaml
-
+            ${FILE}
+            
+          grep -q "tms-frontend:${GITHUB_SHA}" "$FILE"
       - name: Commit and push changes
         working-directory: gitops
         run: |
