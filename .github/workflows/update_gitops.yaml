@@ -1,0 +1,63 @@
+name: update manifest image tags
+
+on:
+ workflow_run:
+   workflows: ["CI Pipeline"]
+   types: [completed]
+   branches: [main]
+   
+env:
+  IMAGE_TAG: ${{ github.event.workflow_run.head_sha }}
+   
+jobs:   
+ update-gitops:
+  if: ${{ github.event.workflow_run.conclusion == 'success' }}
+  runs-on: ubuntu-latest
+    
+  steps:
+      - name: Checkout GitOps repository
+        uses: actions/checkout@v4
+        with:
+          repository: LRRashkov22/azure-devops-lab-Infra
+          ref: main
+          token: ${{ secrets.GITOPS_TOKEN }}
+          path: gitops
+          
+      - name: find pwd
+        run: pwd
+        
+      - name: Update backend image tag
+        working-directory: gitops
+        run: |
+          FILE="gitops/platform/task-management/manifests/backend/deployment.yaml"
+          
+          sed -i -E \
+            "s|(image: ghcr.io/lrrashkov22/tms-backend:).*|\1${IMAGE_TAG}|" \
+            ${FILE}
+
+          grep -q "tms-backend:${IMAGE_TAG}" "$FILE"  
+
+      - name: Update frontend image tag
+        working-directory: gitops
+        run: |
+          FILE="gitops/platform/task-management/manifests/frontend/deployment.yaml"
+          sed -i -E \
+            "s|(image: ghcr.io/lrrashkov22/tms-frontend:).*|\1${IMAGE_TAG}|" \
+            ${FILE}
+            
+          grep -q "tms-frontend:${IMAGE_TAG}" "$FILE"
+      - name: Commit and push changes
+        working-directory: gitops
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add gitops/platform/task-management/manifests/
+
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+
+          git commit -m "[CI] Update TMS images to ${IMAGE_TAG}"
+          git push origin HEAD:main
